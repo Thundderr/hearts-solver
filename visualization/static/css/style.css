@@ -1,0 +1,429 @@
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a5c2a;
+    color: #fff;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Screens --- */
+.screen {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+}
+
+#start-screen {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+#start-screen h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: #ff4444;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+#start-screen p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+#game-screen.active {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    align-items: stretch;
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: #e63946;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #c1121f;
+}
+
+.btn-secondary {
+    background: #457b9d;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #1d3557;
+}
+
+/* --- Scoreboard --- */
+#scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 8px 20px;
+    background: rgba(0,0,0,0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.score-item {
+    text-align: center;
+}
+
+.score-name {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    display: block;
+}
+
+.score-value {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+#hand-scores {
+    text-align: center;
+    padding: 4px;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+/* --- Table --- */
+#table {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Player Areas --- */
+.player-area {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.player-label {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 4px;
+}
+
+.north {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.west {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.east {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.south {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1700px;
+}
+
+/* --- AI Card Backs --- */
+.ai-cards {
+    display: flex;
+    gap: 2px;
+}
+
+.ai-cards.vertical {
+    flex-direction: column;
+}
+
+.card-back {
+    width: 40px;
+    height: 56px;
+    background: linear-gradient(135deg, #1d3557 0%, #457b9d 100%);
+    border: 2px solid #a8dadc;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    opacity: 0.6;
+}
+
+.card-back::after {
+    content: '\2666';
+    color: #a8dadc;
+    font-size: 1rem;
+}
+
+/* --- Trick Area --- */
+#trick-area {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 200px;
+}
+
+.trick-card-slot {
+    position: absolute;
+}
+
+#trick-north {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#trick-south {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#trick-west {
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#trick-east {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* --- Player Hand --- */
+#player-hand {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 20px;
+    flex-wrap: nowrap;
+}
+
+/* --- Cards --- */
+.card {
+    width: 120px;
+    height: 168px;
+    background: #fff;
+    border: 3px solid #ccc;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    cursor: default;
+    transition: all 0.15s;
+    position: relative;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.card.suit-hearts, .card.suit-diamonds {
+    color: #e63946;
+}
+
+.card.suit-clubs, .card.suit-spades {
+    color: #1d3557;
+}
+
+.card .card-rank {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.card .card-suit {
+    font-size: 2.8rem;
+    line-height: 1;
+}
+
+/* Playable cards in hand */
+.card.playable {
+    cursor: pointer;
+    border-color: #a8dadc;
+}
+
+.card.playable:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    border-color: #e63946;
+    z-index: 10;
+}
+
+/* Unplayable cards */
+.card.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Selected cards (for passing) */
+.card.selected {
+    transform: translateY(-15px);
+    border-color: #e63946;
+    box-shadow: 0 0 12px rgba(230, 57, 70, 0.6);
+}
+
+/* Penalty card highlight */
+.card.penalty {
+    box-shadow: 0 0 6px rgba(230, 57, 70, 0.3);
+}
+
+/* Trick cards (slightly smaller) */
+.trick-card-slot .card {
+    width: 50px;
+    height: 70px;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.trick-card-slot .card .card-suit {
+    font-size: 1.2rem;
+}
+
+/* --- Status Bar --- */
+#status-bar {
+    text-align: center;
+    padding: 8px;
+    background: rgba(0,0,0,0.3);
+    font-size: 0.95rem;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#status-text {
+    animation: fadeIn 0.3s;
+}
+
+/* --- Action Buttons --- */
+#action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px;
+    background: rgba(0,0,0,0.2);
+    min-height: 50px;
+    align-items: center;
+}
+
+/* --- Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: #2d6a4f;
+    border-radius: 12px;
+    padding: 30px;
+    min-width: 350px;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.modal h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.modal table {
+    width: 100%;
+    margin-bottom: 20px;
+    border-collapse: collapse;
+}
+
+.modal th, .modal td {
+    padding: 8px 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.modal th {
+    opacity: 0.7;
+    font-size: 0.85rem;
+}
+
+.modal .highlight {
+    color: #ffd166;
+    font-weight: bold;
+}
+
+.modal .penalty-high {
+    color: #ef476f;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardPlay {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.trick-card-slot .card {
+    animation: cardPlay 0.3s ease-out;
+}
+
+/* Winner indicator */
+.trick-card-slot.winner .card {
+    border-color: #ffd166;
+    box-shadow: 0 0 12px rgba(255, 209, 102, 0.5);
+}

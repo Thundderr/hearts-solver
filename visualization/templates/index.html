@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hearts AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1>&#9829; Hearts AI &#9829;</h1>
+            <p>Play Hearts against AI opponents</p>
+            <button id="btn-new-game" class="btn btn-primary">New Game</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- Scoreboard -->
+            <div id="scoreboard">
+                <div class="score-item">
+                    <span class="score-name">You (S)</span>
+                    <span class="score-value" id="score-south">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-name">West</span>
+                    <span class="score-value" id="score-west">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-name">North</span>
+                    <span class="score-value" id="score-north">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-name">East</span>
+                    <span class="score-value" id="score-east">0</span>
+                </div>
+            </div>
+
+            <!-- Hand Scores -->
+            <div id="hand-scores">
+                <span>This hand:</span>
+                <span id="hand-score-south">0</span> |
+                <span id="hand-score-west">0</span> |
+                <span id="hand-score-north">0</span> |
+                <span id="hand-score-east">0</span>
+            </div>
+
+            <!-- Table -->
+            <div id="table">
+                <!-- North (AI) -->
+                <div id="north-area" class="player-area north">
+                    <div class="player-label">North (AI)</div>
+                    <div class="ai-cards" id="north-cards"></div>
+                </div>
+
+                <!-- West (AI) -->
+                <div id="west-area" class="player-area west">
+                    <div class="player-label">West (AI)</div>
+                    <div class="ai-cards vertical" id="west-cards"></div>
+                </div>
+
+                <!-- East (AI) -->
+                <div id="east-area" class="player-area east">
+                    <div class="player-label">East (AI)</div>
+                    <div class="ai-cards vertical" id="east-cards"></div>
+                </div>
+
+                <!-- Trick Area (center) -->
+                <div id="trick-area">
+                    <div class="trick-card-slot" id="trick-north"></div>
+                    <div class="trick-card-slot" id="trick-west"></div>
+                    <div class="trick-card-slot" id="trick-east"></div>
+                    <div class="trick-card-slot" id="trick-south"></div>
+                </div>
+
+                <!-- South (Human) -->
+                <div id="south-area" class="player-area south">
+                    <div id="player-hand"></div>
+                </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div id="status-bar">
+                <span id="status-text">Click "New Game" to start</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div id="action-buttons">
+                <button id="btn-confirm-pass" class="btn btn-primary" style="display:none">
+                    Pass Selected Cards
+                </button>
+                <button id="btn-next-hand" class="btn btn-primary" style="display:none">
+                    Next Hand
+                </button>
+                <button id="btn-new-game-2" class="btn btn-secondary" style="display:none">
+                    New Game
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal for hand/game results -->
+        <div id="modal-overlay" class="modal-overlay" style="display:none">
+            <div class="modal">
+                <h2 id="modal-title">Hand Results</h2>
+                <div id="modal-body"></div>
+                <button id="modal-close" class="btn btn-primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/cards.js"></script>
+    <script src="/static/js/game.js"></script>
+</body>
+</html>
